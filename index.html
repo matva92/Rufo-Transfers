@@ -223,15 +223,7 @@
     <P class="fwhite saludo">Hola!</P>
     <span class="loader"><span class="loader-inner"></span></span>
   </div>
-
-  <!-- WhatsappIcon -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
-  <a href="https://api.whatsapp.com/send?phone=541126807156&text=Hola,%20te%20contacto%20desde%20la%20WEB.%20Quisiera%20viajar%20desde...%20hasta...%20%C2%BFCosto?"
-    class="float" target="_blank">
-    <i class="fa fa-whatsapp my-float"></i>
-  </a>
-
-  <!-- Hamburguesa -->
+<!-- Hamburguesa -->
   <div class="menu-wrap">
     <input type="checkbox" id="toggler" class="toggler">
     <div class="hamburger">
@@ -290,37 +282,30 @@
     <div class="nav-spacer" aria-hidden="true"></div>
   </div>
 
-  <section class="hero-shell" aria-label="Hero principal">
+  <section class="hero-shell" aria-label="Rufo Transfers">
     <div class="hero-card">
       <p class="hero-kicker">Rufo Transfers &middot; Buenos Aires</p>
-      <h1>Traslados privados a aeropuertos, viajes ejecutivos y tours por Buenos Aires.</h1>
-      <p class="hero-sub">Reservas hacia Ezeiza, Aeroparque, hoteles, reuniones y recorridos privados por la ciudad con seguimiento directo y servicio premium.</p>
+      <h1>Traslados privados en Buenos Aires, a Ezeiza, Aeroparque y más.</h1>
+      <p class="hero-sub">Viajes puerta a puerta con reserva previa, coordinación directa y atención personalizada para cada traslado.</p>
       <div class="hero-actions">
-        <a class="hero-btn" href="#cotizar">Cotizar traslado</a>
-        <a class="hero-btn hero-btn-ghost" href="https://api.whatsapp.com/send?phone=541126807156&text=Hola,%20te%20contacto%20desde%20la%20WEB.%20Quisiera%20viajar%20desde...%20hasta...%20%C2%BFCosto?" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="hero-btn" data-whatsapp-quote href="https://api.whatsapp.com/send?phone=541126807156&text=Hola%2C%20quisiera%20cotizar%20un%20traslado." target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
+        <a class="hero-btn hero-btn-ghost" href="#cotizar">Calcular precio online</a>
       </div>
     </div>
   </section>
-
-  <section class="container-fluid" aria-label="Traslados a Ezeiza y Aeroparque">
-    <div class="row">
-      <div class="col-12" style="max-width:980px;margin:0 auto;padding:24px 16px 8px;">
-        <h2 style="font-size:1.5rem;color:#0f172a;margin-bottom:12px;">Traslados privados a Ezeiza, Aeroparque y recorridos por Buenos Aires</h2>
-        <p style="margin:0;color:#334155;line-height:1.7;">
-          Ofrecemos traslados puerta a puerta en Buenos Aires, incluyendo viajes desde o hacia el Aeropuerto Internacional de Ezeiza, Aeroparque Jorge Newbery, hoteles,
-          oficinas y puntos turisticos. Si estas buscando taxi privado a Ezeiza, transfer a Aeroparque, viaje ejecutivo o tour privado por Buenos Aires, podes reservar
-          con anticipacion y coordinar el servicio segun tu vuelo o itinerario.
-        </p>
-      </div>
-    </div>
-  </section>
-
-
 
   <!-- Formulario -->
   <div class="container-fluid">
-    <div class="row row-form" id="cotizar">
-    <div class="col-xm-10 col-sm-6 col-md-6 col-lg-6 formulario">
+  <div class="quote-section-intro" id="cotizar">
+    <h2>Calculá un estimado online</h2>
+    <p>Ingresá tu ruta y elegí un vehículo. Vas a ver un precio estimado antes de completar tus datos.</p>
+    <div class="quote-whatsapp-option">
+      <span>¿Preferís hablar con nosotros? Cotizá por WhatsApp sin completar el formulario.</span>
+      <a data-whatsapp-quote href="https://api.whatsapp.com/send?phone=541126807156&text=Hola%2C%20quisiera%20cotizar%20un%20traslado." target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
+    </div>
+  </div>
+    <div class="row row-form">
+    <div class="col-12 formulario">
         <div class="cotizador" data-maps-key="AIzaSyDfc5puC5-25Kc3NGhX-cFoQgb2jce92Do">
           <form id="cotizador-form" name="español" action="/.netlify/functions/send-quote" method="POST" netlify>
             <input type="hidden" name="form-name" value="español">
@@ -722,7 +707,7 @@
                   <div class="confirm-box">
                     <div class="confirm-icon">&#9989;</div>
                     <div class="confirm-title" data-t="confirmTitle">¡Solicitud enviada!</div>
-                    <div class="confirm-sub" data-t="confirmSub">Tu solicitud fue recibida por el equipo de ventas. Te contactaremos en menos de 24 horas para confirmar los detalles de tu traslado.</div>
+                    <div class="confirm-sub" data-t="confirmSub">Recibimos tu solicitud. Te contactaremos para confirmar los detalles del traslado.</div>
                     <div class="ref-box">
                       <div class="ref-label" data-t="refLabel">Número de referencia</div>
                       <div class="ref-value" id="ref-number">—</div>
@@ -861,7 +846,7 @@
           </figure>
         </div>
         <div class="section-actions">
-          <a class="section-btn" href="https://api.whatsapp.com/send?phone=541126807156&text=Hola,%20te%20contacto%20desde%20la%20WEB.%20Quisiera%20viajar%20desde...%20hasta...%20%C2%BFCosto?" target="_blank" rel="noopener noreferrer">Coordinar por WhatsApp</a>
+          <a class="section-btn" href="https://api.whatsapp.com/send?phone=541126807156&text=Hola%2C%20quisiera%20cotizar%20un%20traslado." target="_blank" rel="noopener noreferrer">Coordinar por WhatsApp</a>
           <a class="section-btn section-btn-muted" href="/historias/">Leer historias</a>
         </div>
       </article>
@@ -890,7 +875,7 @@
         <h3>Reservas</h3>
         <div class="footer-cta-wrap">
           <a class="section-btn" href="#cotizar">Completar formulario</a>
-          <a class="section-btn section-btn-muted" href="https://api.whatsapp.com/send?phone=541126807156&text=Hola,%20te%20contacto%20desde%20la%20WEB.%20Quisiera%20viajar%20desde...%20hasta...%20%C2%BFCosto?" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="section-btn section-btn-muted" href="https://api.whatsapp.com/send?phone=541126807156&text=Hola%2C%20quisiera%20cotizar%20un%20traslado." target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
         <ul class="footer-list footer-social">
           <li><a href="https://www.facebook.com/rufotransfers/" target="_blank" rel="noopener noreferrer">Facebook</a></li>

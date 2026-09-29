@@ -184,7 +184,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.64rem 1.06rem;
+    min-height: 50px;
+    padding: 0.72rem 1.2rem;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.22);
     text-decoration: none;
@@ -193,6 +194,169 @@
     background: #edf4ff;
     color: #0e2234;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.home-page .hero-btn:focus-visible,
+.home-page .quote-whatsapp-option a:focus-visible {
+    outline: 3px solid #86b9f0;
+    outline-offset: 3px;
+}
+
+.home-page .quote-section-intro {
+    width: min(640px, calc(100% - 2rem));
+    margin: 3rem auto 1rem;
+    scroll-margin-top: 108px;
+    color: #102334;
+}
+
+.home-page .quote-section-intro h2 {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    margin: 0 0 0.45rem;
+}
+
+.home-page .quote-section-intro > p {
+    margin: 0 0 1rem;
+    line-height: 1.55;
+    color: #334155;
+}
+
+.home-page .quote-whatsapp-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid #c7d8e5;
+    border-radius: 12px;
+    background: #edf4f8;
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+.home-page .quote-whatsapp-option a {
+    flex: none;
+    color: #123f2a;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.home-page .row-form {
+    margin-top: 0;
+    justify-content: center;
+}
+
+.home-page .formulario {
+    position: static;
+    max-width: 672px;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.home-page .cotizador .quote-stage {
+    color: #37546e;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin: 0 0 1rem;
+}
+
+.home-page .cotizador .quote-request-intro {
+    color: #334155;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+.home-page .cotizador .quote-optional {
+    margin: 0.75rem 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid #ced8e2;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.home-page .cotizador .quote-optional summary {
+    cursor: pointer;
+    color: #17334a;
+    font-weight: 600;
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.home-page .cotizador .quote-optional summary:focus-visible {
+    outline: 3px solid #86b9f0;
+    outline-offset: 3px;
+}
+
+.home-page .cotizador .quote-optional[open] summary {
+    margin-bottom: 1rem;
+}
+
+.home-page .cotizador .quote-optional .card {
+    margin: 1rem 0 0;
+    padding: 0;
+    border: 0 !important;
+    box-shadow: none;
+}
+
+.home-page .cotizador .btn {
+    min-height: 48px;
+}
+
+.home-page .cotizador .vcard:focus-visible,
+.home-page .cotizador .extra-card:focus-visible,
+.home-page .cotizador .extra-top:focus-visible {
+    outline: 3px solid #86b9f0;
+    outline-offset: 3px;
+}
+
+.home-page .cotizador input[type=date] {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid #d7dfe5;
+    border-radius: 8px;
+    background: #fff;
+    color: #102334;
+    font: inherit;
+}
+
+@media (max-width: 600px) {
+    .home-page .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .hero-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .home-page .quote-section-intro {
+        margin-top: 2rem;
+        scroll-margin-top: 96px;
+    }
+
+    .home-page .quote-whatsapp-option {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .home-page .cotizador .two-col,
+    .home-page .cotizador .vehicle-grid,
+    .home-page .cotizador .extras-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .cotizador .extra-card[style*="grid-column"] {
+        grid-column: auto !important;
+    }
+
+    .home-page .cotizador .recaptcha-wrap {
+        overflow-x: auto;
+    }
 }
 
 .home-page .hero-btn:hover {

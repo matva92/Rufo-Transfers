@@ -5,10 +5,10 @@ const GARAGE = "General Paz 431, San Isidro, Buenos Aires, Argentina";
 const STEP_ORDER = [
   "step-route",
   "step-options",
-  "step-passenger",
-  "step-extras",
   "step-result",
+  "step-passenger",
 ];
+const WHATSAPP_PHONE = "541126807156";
 
 let lang = "es",
   currency = "ARS",
@@ -166,7 +166,7 @@ const T = {
     rateLabel: "Tipo de cambio (compra oficial)",
     confirmTitle: "¡Solicitud enviada!",
     confirmSub:
-      "Tu solicitud fue recibida por el equipo de ventas. Te contactaremos en menos de 24 horas para confirmar los detalles de tu traslado.",
+      "Recibimos tu solicitud. Te contactaremos para confirmar los detalles del traslado.",
     refLabel: "Número de referencia",
     apiMissing:
       "Falta configurar la API key de Google Maps para activar el cotizador.",
@@ -305,7 +305,7 @@ const T = {
     rateLabel: "Exchange rate (official buy)",
     confirmTitle: "Request sent!",
     confirmSub:
-      "Your request has been received by the sales team. We will contact you within 24 hours to confirm your transfer details.",
+      "We received your request. We will contact you to confirm your transfer details.",
     refLabel: "Reference number",
     apiMissing:
       "Google Maps API key is missing. Configure it to enable the quote form.",
@@ -348,7 +348,7 @@ T.it = {
   btnSubmit: "Invia richiesta al team vendite",
   confirmTitle: "Richiesta inviata!",
   confirmSub:
-    "La tua richiesta e stata ricevuta. Ti contatteremo entro 24 ore per confermare i dettagli del transfer.",
+    "Abbiamo ricevuto la tua richiesta. Ti contatteremo per confermare i dettagli del transfer.",
   submitError: "Non e stato possibile inviare il modulo. Riprova.",
 };
 
@@ -380,7 +380,7 @@ T.pt = {
   btnSubmit: "Enviar solicitacao para a equipe comercial",
   confirmTitle: "Solicitacao enviada!",
   confirmSub:
-    "Recebemos sua solicitacao. Entraremos em contato em ate 24 horas para confirmar os detalhes do traslado.",
+    "Recebemos sua solicitação. Entraremos em contato para confirmar os detalhes do traslado.",
   submitError: "Nao foi possivel enviar o formulario. Tente novamente.",
 };
 
@@ -412,10 +412,68 @@ T.de = {
   btnSubmit: "Anfrage an das Vertriebsteam senden",
   confirmTitle: "Anfrage gesendet!",
   confirmSub:
-    "Ihre Anfrage wurde empfangen. Wir kontaktieren Sie innerhalb von 24 Stunden, um die Transferdetails zu bestaetigen.",
+    "Wir haben Ihre Anfrage erhalten. Wir melden uns, um die Transferdetails zu bestätigen.",
   submitError: "Das Formular konnte nicht gesendet werden. Bitte erneut versuchen.",
 };
 
+const QUOTE_UX = {
+  es: {
+    stageRoute: "1 de 4 · Ruta",
+    stageVehicle: "2 de 4 · Vehículo",
+    stageEstimate: "3 de 4 · Estimado",
+    stageRequest: "4 de 4 · Solicitud",
+    btnSeeEstimate: "Ver precio estimado",
+    btnRequest: "Enviar solicitud",
+    btnRequestDetails: "Solicitar este traslado",
+    optionalDetails: "Preferencias y servicios adicionales (opcionales)",
+    requestIntro: "Para solicitar el traslado, completá tus datos. Confirmaremos el precio final personalmente.",
+    whatsappMessage: "Hola, quisiera cotizar un traslado.",
+    whatsappOrigin: "Mi origen es",
+    whatsappDestination: "mi destino es",
+    whatsappDate: "la fecha es",
+  },
+  en: {
+    stageRoute: "1 of 4 · Route", stageVehicle: "2 of 4 · Vehicle",
+    stageEstimate: "3 of 4 · Estimate", stageRequest: "4 of 4 · Request",
+    btnSeeEstimate: "See estimated price", btnRequest: "Send request",
+    btnRequestDetails: "Request this transfer",
+    optionalDetails: "Preferences and additional services (optional)",
+    requestIntro: "To request this transfer, enter your details. We will confirm the final price personally.",
+    whatsappMessage: "Hello, I would like a quote for a transfer.",
+    whatsappOrigin: "My pickup is", whatsappDestination: "my destination is", whatsappDate: "the date is",
+  },
+  it: {
+    stageRoute: "1 di 4 · Percorso", stageVehicle: "2 di 4 · Veicolo",
+    stageEstimate: "3 di 4 · Stima", stageRequest: "4 di 4 · Richiesta",
+    btnSeeEstimate: "Vedi prezzo stimato", btnRequest: "Invia richiesta",
+    btnRequestDetails: "Richiedi questo transfer",
+    optionalDetails: "Preferenze e servizi aggiuntivi (facoltativi)",
+    requestIntro: "Per richiedere il transfer, inserisci i tuoi dati. Confermeremo personalmente il prezzo finale.",
+    whatsappMessage: "Salve, vorrei un preventivo per un transfer.",
+    whatsappOrigin: "La partenza è", whatsappDestination: "la destinazione è", whatsappDate: "la data è",
+  },
+  pt: {
+    stageRoute: "1 de 4 · Rota", stageVehicle: "2 de 4 · Veículo",
+    stageEstimate: "3 de 4 · Estimativa", stageRequest: "4 de 4 · Solicitação",
+    btnSeeEstimate: "Ver preço estimado", btnRequest: "Enviar solicitação",
+    btnRequestDetails: "Solicitar este traslado",
+    optionalDetails: "Preferências e serviços adicionais (opcionais)",
+    requestIntro: "Para solicitar o traslado, informe seus dados. Confirmaremos o preço final pessoalmente.",
+    whatsappMessage: "Olá, gostaria de solicitar um orçamento de traslado.",
+    whatsappOrigin: "Minha origem é", whatsappDestination: "meu destino é", whatsappDate: "a data é",
+  },
+  de: {
+    stageRoute: "1 von 4 · Route", stageVehicle: "2 von 4 · Fahrzeug",
+    stageEstimate: "3 von 4 · Schätzung", stageRequest: "4 von 4 · Anfrage",
+    btnSeeEstimate: "Geschätzten Preis ansehen", btnRequest: "Anfrage senden",
+    btnRequestDetails: "Diesen Transfer anfragen",
+    optionalDetails: "Wünsche und Zusatzleistungen (optional)",
+    requestIntro: "Für eine Anfrage geben Sie bitte Ihre Daten ein. Den endgültigen Preis bestätigen wir persönlich.",
+    whatsappMessage: "Hallo, ich möchte einen Transfer anfragen.",
+    whatsappOrigin: "Mein Startpunkt ist", whatsappDestination: "mein Ziel ist", whatsappDate: "das Datum ist",
+  },
+};
+Object.keys(QUOTE_UX).forEach((language) => Object.assign(T[language], QUOTE_UX[language]));
 const PATH_BY_LANG = {
   es: "/",
   en: "/english.html",
@@ -534,6 +592,8 @@ function clearExtrasSelection() {
   ids.forEach((id) => {
     const card = document.getElementById(`ex-${id}`);
     if (card) card.classList.remove("selected");
+    const target = card?.classList.contains("has-sub") ? card.querySelector(".extra-top") : card;
+    target?.setAttribute("aria-pressed", "false");
     if (id === "parada" && card) {
       const sub = card.querySelector(".extra-sub");
       if (sub) sub.style.display = "none";
@@ -561,8 +621,7 @@ function getActiveStepId() {
 function getMaxReachableStepIndex() {
   if (!routeData) return 0;
   if (!vehicle) return 1;
-  if (!isPassengerDataComplete()) return 2;
-  return 4;
+  return 3;
 }
 
 function updateProgressNavigation() {
@@ -825,13 +884,25 @@ function doAC(field) {
       preds.slice(0, 4).forEach((p) => {
         const el = document.createElement("div");
         el.className = "pac-item";
-        el.innerHTML = `<span class="pac-dot"></span>${p.description}`;
-        el.onclick = () => {
+        el.tabIndex = 0;
+        el.setAttribute("role", "button");
+        const dot = document.createElement("span");
+        dot.className = "pac-dot";
+        dot.setAttribute("aria-hidden", "true");
+        el.append(dot, document.createTextNode(p.description));
+        const choosePrediction = () => {
           input.value = p.description;
           list.style.display = "none";
           acSessions[field] = null;
           checkReady();
+          updateWhatsAppLinks();
         };
+        el.addEventListener("click", choosePrediction);
+        el.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          choosePrediction();
+        });
         list.appendChild(el);
       });
       list.style.display = "block";
@@ -982,6 +1053,8 @@ function selectVehicle(type) {
   const btn = document.getElementById("btn-quote");
   if (comun) comun.classList.toggle("selected", type === "comun");
   if (prem) prem.classList.toggle("selected", type === "premium");
+  if (comun) comun.setAttribute("aria-pressed", String(type === "comun"));
+  if (prem) prem.setAttribute("aria-pressed", String(type === "premium"));
   if (btn) btn.disabled = false;
   const vehicleInput = document.getElementById("vehicle-input");
   if (vehicleInput) vehicleInput.value = type;
@@ -1002,6 +1075,8 @@ function toggleExtra(id) {
     const sub = card.querySelector(".extra-sub");
     if (sub) sub.style.display = extrasSelected.has(id) ? "block" : "none";
   }
+  const target = card?.classList.contains("has-sub") ? card.querySelector(".extra-top") : card;
+  target?.setAttribute("aria-pressed", String(extrasSelected.has(id)));
 }
 
 function validatePassengerFields() {
@@ -1035,7 +1110,7 @@ function validatePassengerFields() {
 
 function submitPassenger() {
   if (!validatePassengerFields()) return;
-  goTo("step-passenger", "step-extras");
+  submitQuote();
 }
 
 function getExtrasSummary() {
@@ -1136,6 +1211,12 @@ function calculateQuoteTotalARS() {
   return breakdown ? breakdown.total : 0;
 }
 
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[char]);
+}
+
 function renderQuoteSummary() {
   if (!routeData) return;
   const t = T[lang];
@@ -1165,17 +1246,17 @@ function renderQuoteSummary() {
   const destinoViaje = routeData.destRaw || "";
 
   let rows = `
-    <div class="result-detail-row"><span class="result-detail-label">${t.summaryPassenger}</span><span class="result-detail-value">${nombre} ${apellido}</span></div>
-    <div class="result-detail-row"><span class="result-detail-label">${t.summaryOrigin}</span><span class="result-detail-value">${origenViaje}</span></div>
-    <div class="result-detail-row"><span class="result-detail-label">${t.summaryDestination}</span><span class="result-detail-value">${destinoViaje}</span></div>
-    <div class="result-detail-row"><span class="result-detail-label">${t.summaryEmail}</span><span class="result-detail-value">${email}</span></div>
-    <div class="result-detail-row"><span class="result-detail-label">${t.summaryPhone}</span><span class="result-detail-value">${tel}</span></div>
-    <div class="result-detail-row"><span class="result-detail-label">${t.summaryTripDate}</span><span class="result-detail-value">${formatTripDateForDisplay(fecha)}</span></div>
-    <div class="result-detail-row"><span class="result-detail-label">${t.summaryPickup}</span><span class="result-detail-value">${recogida}</span></div>`;
+    <div class="result-detail-row"><span class="result-detail-label">${t.summaryOrigin}</span><span class="result-detail-value">${escapeHTML(origenViaje)}</span></div>
+    <div class="result-detail-row"><span class="result-detail-label">${t.summaryDestination}</span><span class="result-detail-value">${escapeHTML(destinoViaje)}</span></div>`;
+  if (nombre || apellido) rows += `<div class="result-detail-row"><span class="result-detail-label">${t.summaryPassenger}</span><span class="result-detail-value">${escapeHTML(`${nombre} ${apellido}`.trim())}</span></div>`;
+  if (email) rows += `<div class="result-detail-row"><span class="result-detail-label">${t.summaryEmail}</span><span class="result-detail-value">${escapeHTML(email)}</span></div>`;
+  if (tel) rows += `<div class="result-detail-row"><span class="result-detail-label">${t.summaryPhone}</span><span class="result-detail-value">${escapeHTML(tel)}</span></div>`;
+  if (fecha) rows += `<div class="result-detail-row"><span class="result-detail-label">${t.summaryTripDate}</span><span class="result-detail-value">${escapeHTML(formatTripDateForDisplay(fecha))}</span></div>`;
+  if (recogida) rows += `<div class="result-detail-row"><span class="result-detail-label">${t.summaryPickup}</span><span class="result-detail-value">${escapeHTML(recogida)}</span></div>`;
   if (destino)
-    rows += `<div class="result-detail-row"><span class="result-detail-label">${t.summaryArrival}</span><span class="result-detail-value">${destino}</span></div>`;
+    rows += `<div class="result-detail-row"><span class="result-detail-label">${t.summaryArrival}</span><span class="result-detail-value">${escapeHTML(destino)}</span></div>`;
   if (vuelo)
-    rows += `<div class="result-detail-row"><span class="result-detail-label">${t.summaryFlight}</span><span class="result-detail-value">${vuelo}</span></div>`;
+    rows += `<div class="result-detail-row"><span class="result-detail-label">${t.summaryFlight}</span><span class="result-detail-value">${escapeHTML(vuelo)}</span></div>`;
   const passengerSummary = document.getElementById("passenger-summary");
   if (passengerSummary) passengerSummary.innerHTML = rows;
 
@@ -1185,10 +1266,10 @@ function renderQuoteSummary() {
   if (extrasSummary || comments) {
     let erows = "";
     if (extrasSummary) {
-      erows += `<div class="result-detail-row"><span class="result-detail-label">${t.summaryExtras}</span><span class="result-detail-value" style="font-size:12px;">${extrasSummary}</span></div>`;
+      erows += `<div class="result-detail-row"><span class="result-detail-label">${t.summaryExtras}</span><span class="result-detail-value" style="font-size:12px;">${escapeHTML(extrasSummary)}</span></div>`;
     }
     if (comments) {
-      erows += `<div class="result-detail-row"><span class="result-detail-label">${t.summaryComments}</span><span class="result-detail-value" style="font-size:12px;">${comments}</span></div>`;
+      erows += `<div class="result-detail-row"><span class="result-detail-label">${t.summaryComments}</span><span class="result-detail-value" style="font-size:12px;">${escapeHTML(comments)}</span></div>`;
     }
     if (extrasEl) {
       extrasEl.innerHTML = erows;
@@ -1434,7 +1515,7 @@ async function submitQuote(evt) {
     goTo("step-result", "step-confirm");
   } catch (err) {
     const msg = err && err.message ? err.message : T[lang].submitError;
-    showErr("route-error", msg);
+    showErr("submit-error", msg);
   }
 }
 
@@ -1443,6 +1524,7 @@ function goTo(from, to) {
   const toEl = document.getElementById(to);
   if (fromEl) fromEl.classList.remove("active");
   if (toEl) toEl.classList.add("active");
+  if (to === "step-result") buildQuote();
   updateProgressNavigation();
   scrollToFormStart();
 }
@@ -1470,28 +1552,167 @@ document.addEventListener("click", (e) => {
   });
 });
 
+function buildWhatsAppURL() {
+  const t = T[lang];
+  const origin = document.getElementById("origin-input")?.value.trim();
+  const destination = document.getElementById("dest-input")?.value.trim();
+  const date = document.getElementById("p-fecha")?.value;
+  const details = [
+    origin && `${t.whatsappOrigin} ${origin}`,
+    destination && `${t.whatsappDestination} ${destination}`,
+    date && `${t.whatsappDate} ${date}`,
+  ].filter(Boolean);
+  const message = `${t.whatsappMessage}${details.length ? ` ${details.join(", ")}.` : ""}`;
+  return `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(message)}`;
+}
+
+function updateWhatsAppLinks() {
+  const href = buildWhatsAppURL();
+  document.querySelectorAll("[data-whatsapp-quote]").forEach((link) => {
+    link.href = href;
+  });
+}
+
+function simplifyQuoteFlow() {
+  const passenger = document.getElementById("step-passenger");
+  const extras = document.getElementById("step-extras");
+  const result = document.getElementById("step-result");
+  const options = document.getElementById("step-options");
+  if (!passenger || !extras || !result || !options) return;
+
+  const details = document.createElement("details");
+  details.className = "quote-optional";
+  const summary = document.createElement("summary");
+  summary.dataset.t = "optionalDetails";
+  details.appendChild(summary);
+  ["p-vuelo", "p-hora-recogida", "p-hora-destino"].forEach((id) => {
+    const group = document.getElementById(id)?.closest(".field-group");
+    if (group) details.appendChild(group);
+  });
+  passenger.querySelectorAll(".card .sep").forEach((separator) => separator.remove());
+  const extrasCard = extras.querySelector(".card");
+  if (extrasCard) details.appendChild(extrasCard);
+  const passengerButtons = passenger.querySelector(".btn-row");
+  passengerButtons.before(details);
+  extras.remove();
+
+  const recaptcha = result.querySelector(".recaptcha-wrap");
+  if (recaptcha) passengerButtons.before(recaptcha);
+  const requestIntro = document.createElement("p");
+  requestIntro.className = "quote-request-intro";
+  requestIntro.dataset.t = "requestIntro";
+  passenger.querySelector(".card")?.before(requestIntro);
+  const submitError = document.createElement("div");
+  submitError.id = "submit-error";
+  submitError.className = "alert alert-error";
+  submitError.style.display = "none";
+  submitError.setAttribute("role", "alert");
+  passengerButtons.before(submitError);
+
+  const estimateButton = options.querySelector(".btn-row .btn-primary");
+  estimateButton?.setAttribute("onclick", "goTo('step-options','step-result')");
+  if (estimateButton) estimateButton.dataset.t = "btnSeeEstimate";
+  const passengerBack = passenger.querySelector(".btn-row .btn-outline");
+  passengerBack?.setAttribute("onclick", "goTo('step-passenger','step-result')");
+  const passengerSubmit = passenger.querySelector(".btn-row .btn-primary");
+  if (passengerSubmit) {
+    passengerSubmit.type = "submit";
+    passengerSubmit.removeAttribute("onclick");
+    passengerSubmit.dataset.t = "btnRequest";
+  }
+  const resultBack = result.querySelector(".btn-row .btn-outline");
+  resultBack?.setAttribute("onclick", "goTo('step-result','step-options')");
+  const resultNext = result.querySelector(".btn-row .btn-submit");
+  if (resultNext) {
+    resultNext.type = "button";
+    resultNext.setAttribute("onclick", "goTo('step-result','step-passenger')");
+    resultNext.dataset.t = "btnRequestDetails";
+  }
+
+  const map = result.querySelector("#map");
+  const total = result.querySelector(".total-card");
+  const disclaimer = result.querySelector(".disclaimer");
+  result.querySelector("#fare-breakdown-summary")?.closest(".result-detail")?.remove();
+  if (map && total && disclaimer) {
+    map.before(total, disclaimer);
+  }
+
+  document.querySelectorAll("#cotizador-form .field-group").forEach((group) => {
+    const label = group.querySelector("label.field-label");
+    const field = group.querySelector("input, textarea, select");
+    if (label && field?.id) label.htmlFor = field.id;
+  });
+
+  const stages = {
+    "step-route": "stageRoute", "step-options": "stageVehicle",
+    "step-result": "stageEstimate", "step-passenger": "stageRequest",
+  };
+  Object.entries(stages).forEach(([id, key]) => {
+    const bar = document.querySelector(`#${id} .progress-bar`);
+    if (!bar) return;
+    const label = document.createElement("p");
+    label.className = "quote-stage";
+    label.dataset.t = key;
+    bar.replaceWith(label);
+  });
+
+  ["vc-comun", "vc-premium"].forEach((id) => {
+    const card = document.getElementById(id);
+    if (!card) return;
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-pressed", "false");
+    card.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      card.click();
+    });
+  });
+  document.querySelectorAll(".extra-card").forEach((card) => {
+    const target = card.classList.contains("has-sub") ? card.querySelector(".extra-top") : card;
+    if (!target) return;
+    target.tabIndex = 0;
+    target.setAttribute("role", "button");
+    target.setAttribute("aria-pressed", "false");
+    target.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      target.click();
+    });
+  });
+}
+
 function initCotizador() {
   const root = document.querySelector(".cotizador");
   if (!root) return;
   const form = document.getElementById("cotizador-form");
+  simplifyQuoteFlow();
   if (form) {
     ensureFormStartedAt(form);
     form.addEventListener("submit", submitQuote);
     form.addEventListener("input", updateProgressNavigation);
     form.addEventListener("change", updateProgressNavigation);
+    form.addEventListener("input", updateWhatsAppLinks);
+    form.addEventListener("change", updateWhatsAppLinks);
   }
+  document.querySelectorAll("[data-whatsapp-quote]").forEach((link) => {
+    link.addEventListener("click", updateWhatsAppLinks);
+  });
   initProgressNavigation();
   const langInput = document.getElementById("lang-input");
   const initialLang =
     langInput && T[langInput.value] ? langInput.value : detectPathLang(window.location.pathname || "");
   setLang(initialLang);
+  updateWhatsAppLinks();
   setCurrency("ARS");
+  const params = new URLSearchParams(window.location.search);
   const devBtn = document.getElementById("btn-dev-fill");
-  if (devBtn && isDevMode()) devBtn.style.display = "";
+  if (devBtn && isDevMode() && (params.get("dev") === "1" || params.get("demo") === "1")) {
+    devBtn.style.display = "";
+  }
   initQuickLocationChips();
   const mapsKey = root.dataset.mapsKey || "";
   loadMaps(mapsKey);
-  const params = new URLSearchParams(window.location.search);
   if (isDevMode() && params.get("demo") === "1") loadDevDemo();
 }
 

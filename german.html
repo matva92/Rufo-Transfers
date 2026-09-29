@@ -148,15 +148,7 @@
     <P class="fwhite saludo">Hallo!</P>
     <span class="loader"><span class="loader-inner"></span></span>
   </div>
-
-  <!-- Whatsapp -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
-  <a href="https://api.whatsapp.com/send?phone=541126807156&text=Hi,%20I%20reached%20to%20you%20from%20your%20website.%20I%20would%20like%20to%20travel%20from...%20to...%20%C2%BFPrice?"
-    class="float" target="_blank">
-    <i class="fa fa-whatsapp my-float"></i>
-  </a>
-
-  <!-- Hamburguesa -->
+<!-- Hamburguesa -->
   <div class="menu-wrap">
     <input type="checkbox" class="toggler">
     <div class="hamburger">
@@ -215,22 +207,29 @@
     <div class="nav-spacer" aria-hidden="true"></div>
   </div>
 
-  <section class="hero-shell" aria-label="Hauptbereich">
+  <section class="hero-shell" aria-label="Rufo Transfers">
     <div class="hero-card">
-      <p class="hero-kicker">Rufo Transfers - Buenos Aires</p>
-      <h1>Private Transfers mit Puenktlichkeit, Komfort und persoenlicher Betreuung.</h1>
-      <p class="hero-sub">Transfers von und nach Ezeiza, Stadtfahrten und mittlere Distanzen mit Vorab-Buchung.</p>
+      <p class="hero-kicker">Rufo Transfers &middot; Buenos Aires</p>
+      <h1>Private Transfers in Buenos Aires, nach Ezeiza, Aeroparque und mehr.</h1>
+      <p class="hero-sub">Fahrten von Tür zu Tür mit Vorabreservierung, direkter Abstimmung und persönlicher Betreuung.</p>
       <div class="hero-actions">
-        <a class="hero-btn" href="#quote-form">Angebot anfordern</a>
-        <a class="hero-btn hero-btn-ghost" href="https://api.whatsapp.com/send?phone=541126807156&text=Hi,%20I%20reached%20to%20you%20from%20your%20website.%20I%20would%20like%20to%20travel%20from...%20to...%20%C2%BFPrice?" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="hero-btn" data-whatsapp-quote href="https://api.whatsapp.com/send?phone=541126807156&text=Hallo%2C%20ich%20m%C3%B6chte%20einen%20Transfer%20anfragen." target="_blank" rel="noopener noreferrer">Per WhatsApp anfragen</a>
+        <a class="hero-btn hero-btn-ghost" href="#quote-form">Preis online berechnen</a>
       </div>
     </div>
   </section>
 
   <!-- Formulario -->
   <div class="container-fluid">
-    <div class="row row-form" id="quote-form">
-      <div class="col-xm-10 col-sm-6 col-md-6 col-lg-6 formulario">
+  <div class="quote-section-intro" id="quote-form">
+    <h2>Online Schätzung berechnen</h2>
+    <p>Geben Sie Ihre Route ein und wählen Sie ein Fahrzeug. Sie sehen einen geschätzten Preis, bevor Sie Ihre Daten eingeben.</p>
+    <div class="quote-whatsapp-option"><span>Sie möchten lieber mit uns sprechen? Fragen Sie per WhatsApp an, ohne das Formular auszufüllen.</span>
+      <a data-whatsapp-quote href="https://api.whatsapp.com/send?phone=541126807156&text=Hallo%2C%20ich%20m%C3%B6chte%20einen%20Transfer%20anfragen." target="_blank" rel="noopener noreferrer">Per WhatsApp anfragen</a>
+    </div>
+  </div>
+  <div class="row row-form">
+      <div class="col-12 formulario">
         <div class="cotizador" data-maps-key="AIzaSyDfc5puC5-25Kc3NGhX-cFoQgb2jce92Do">
           <form id="cotizador-form" name="german" action="/.netlify/functions/send-quote" method="POST" netlify>
             <input type="hidden" name="form-name" value="german">
@@ -632,7 +631,7 @@
                   <div class="confirm-box">
                     <div class="confirm-icon">&#9989;</div>
                     <div class="confirm-title" data-t="confirmTitle">Anfrage gesendet!</div>
-                    <div class="confirm-sub" data-t="confirmSub">Ihre Anfrage wurde empfangen. Wir kontaktieren Sie innerhalb von 24 Stunden, um die Transferdetails zu bestaetigen.</div>
+                    <div class="confirm-sub" data-t="confirmSub">Wir haben Ihre Anfrage erhalten. Wir melden uns, um die Transferdetails zu bestätigen.</div>
                     <div class="ref-box">
                       <div class="ref-label" data-t="refLabel">Reference number</div>
                       <div class="ref-value" id="ref-number">�</div>
@@ -716,7 +715,7 @@
           </figure>
         </div>
         <div class="section-actions">
-          <a class="section-btn" href="https://api.whatsapp.com/send?phone=541126807156&text=Hi,%20I%20reached%20to%20you%20from%20your%20website.%20I%20would%20like%20to%20travel%20from...%20to...%20%C2%BFPrice?" target="_blank" rel="noopener noreferrer">Per WhatsApp buchen</a>
+          <a class="section-btn" href="https://api.whatsapp.com/send?phone=541126807156&text=Hallo%2C%20ich%20m%C3%B6chte%20einen%20Transfer%20anfragen." target="_blank" rel="noopener noreferrer">Per WhatsApp buchen</a>
           <a class="section-btn section-btn-muted" href="/historias/">Geschichten lesen</a>
         </div>
       </article>
@@ -743,7 +742,7 @@
         <h3>Buchungen</h3>
         <div class="footer-cta-wrap">
           <a class="section-btn" href="#quote-form">Formular ausfuellen</a>
-          <a class="section-btn section-btn-muted" href="https://api.whatsapp.com/send?phone=541126807156&text=Hi,%20I%20reached%20to%20you%20from%20your%20website.%20I%20would%20like%20to%20travel%20from...%20to...%20%C2%BFPrice?" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="section-btn section-btn-muted" href="https://api.whatsapp.com/send?phone=541126807156&text=Hallo%2C%20ich%20m%C3%B6chte%20einen%20Transfer%20anfragen." target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
         <ul class="footer-list footer-social">
           <li><a href="https://www.facebook.com/rufotransfers/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
