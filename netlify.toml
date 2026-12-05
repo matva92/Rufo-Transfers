@@ -1,5 +1,12 @@
 [build]
+  command = "node netlify/build-stories.cjs"
   publish = "."
 
 [functions]
   directory = "netlify/functions"
+
+[[redirects]]
+  from = "/historias/historiasaaa.html"
+  to = "/historias/"
+  status = 301
+  force = true

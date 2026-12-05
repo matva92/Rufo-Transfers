@@ -2,38 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rufotransfers.com/</loc>
-    <lastmod>2026-05-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.00</priority>
+    <lastmod>2026-09-29</lastmod>
   </url>
   <url>
     <loc>https://rufotransfers.com/english.html</loc>
-    <lastmod>2026-04-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <lastmod>2026-09-29</lastmod>
   </url>
   <url>
     <loc>https://rufotransfers.com/italiano.html</loc>
-    <lastmod>2026-04-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-09-29</lastmod>
   </url>
   <url>
     <loc>https://rufotransfers.com/portugues.html</loc>
-    <lastmod>2026-04-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-09-29</lastmod>
   </url>
   <url>
     <loc>https://rufotransfers.com/german.html</loc>
-    <lastmod>2026-04-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <lastmod>2026-09-29</lastmod>
   </url>
   <url>
     <loc>https://rufotransfers.com/historias/</loc>
-    <lastmod>2026-04-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <lastmod>2026-09-29</lastmod>
+  </url>
+  <url>
+    <loc>https://rufotransfers.com/traslados-ezeiza/</loc>
+  </url>
+  <url>
+    <loc>https://rufotransfers.com/traslados-aeroparque/</loc>
   </url>
 </urlset>

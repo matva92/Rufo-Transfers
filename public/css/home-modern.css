@@ -132,45 +132,98 @@
     color: #ffffff;
 }
 
+/* The same page margins align the wordmark, vehicle caption and booking section. */
+body.home-page {
+    --page-width: min(1240px, calc(100% - clamp(2rem, 8vw, 8rem)));
+    --ink: #202725;
+    --cobalt: #294b9b;
+    background: #f7f6f2;
+    color: var(--ink);
+}
 .home-page .hero-shell {
-    width: min(1120px, calc(100% - 2rem));
-    margin: 1rem auto 0;
+    width: var(--page-width);
+    margin: clamp(1.6rem, 5vw, 4.6rem) auto;
 }
-
 .home-page .hero-card {
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background:
-        radial-gradient(circle at 12% 16%, rgba(110, 163, 205, 0.24) 0%, rgba(110, 163, 205, 0) 44%),
-        radial-gradient(circle at 82% 4%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 40%),
-        linear-gradient(130deg, rgba(9, 17, 26, 0.97) 0%, rgba(18, 34, 48, 0.98) 54%, rgba(9, 17, 26, 0.97) 100%);
-    box-shadow: var(--rt-shadow);
-    padding: clamp(1.25rem, 3vw, 2rem);
-    color: var(--rt-text);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 5rem);
 }
-
 .home-page .hero-kicker {
-    margin: 0;
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
+    color: #425253;
+    font: 500 .75rem/1.5 "Outfit", sans-serif;
+    letter-spacing: .09em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.7);
-}
-
-.home-page .hero-card h1 {
-    margin: 0.85rem 0 0.7rem;
-    max-width: 22ch;
-    font-size: clamp(1.35rem, 2.6vw, 2.15rem);
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-}
-
-.home-page .hero-sub {
     margin: 0;
-    max-width: 58ch;
-    color: rgba(246, 247, 248, 0.82);
-    line-height: 1.65;
-    font-size: 0.98rem;
+}
+.home-page .hero-kicker span { margin-inline: .3em; }
+.home-page .hero-card h1 {
+    color: var(--ink);
+    font: 500 clamp(3.3rem, 5.6vw, 5.2rem)/.99 "Outfit", Arial, sans-serif;
+    letter-spacing: -.055em;
+    margin: .8rem 0 1.1rem;
+    text-wrap: balance;
+}
+.home-page .hero-card h1 em {
+    display: block;
+    color: var(--cobalt);
+    font: italic 400 1.04em/.98 Georgia, serif;
+    letter-spacing: -.055em;
+}
+.home-page .hero-sub { max-width: 40ch; color: #474f4c; font-size: 1.05rem; line-height: 1.55; margin: 0; }
+.fleet-portrait {
+    display: grid;
+    align-content: center;
+    margin: 0;
+    padding: clamp(.8rem, 2vw, 1.9rem);
+    background: #e7e8e2;
+    color: var(--ink);
+}
+.fleet-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1640 / 924;
+    object-fit: contain;
+}
+.fleet-portrait figcaption {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr);
+    gap: .5rem 1rem;
+    align-items: baseline;
+    border-top: 1px solid #a5afa6;
+    padding-top: .7rem;
+    margin-top: .7rem;
+}
+.fleet-portrait strong { font: 500 1.18rem/1.2 "Outfit", Arial, sans-serif; }
+.fleet-portrait figcaption span { color: #414a45; font: .8rem/1.4 "Outfit", Arial, sans-serif; }
+.airport-links {
+    margin: .8rem auto 0;
+    width: min(1120px, calc(100% - 2rem));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .55rem;
+}
+.airport-links a {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .85rem 1rem;
+    background: #faf8f1;
+    color: #172b29;
+    border: 1px solid #c7cfc9;
+    border-radius: 8px;
+    text-decoration: none;
+}
+.airport-links a:hover { background: #eeeadd; }
+.airport-links small { color: #5a655d; letter-spacing: .12em; }
+.airport-links span { margin-left: auto; }
+.home-page .route-item h3 a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+@media (max-width: 760px) {
+    .home-page .hero-card { grid-template-columns: 1fr; }
+
+    .airport-links { grid-template-columns: 1fr; }
 }
 
 .home-page .hero-actions {
@@ -461,6 +514,17 @@
 
 .home-page .content-card p:last-child {
     margin-bottom: 0;
+}
+
+.home-page .content-card p a {
+    color: #e7eef6;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.home-page .content-card p a:focus-visible {
+    outline: 2px solid #e7eef6;
+    outline-offset: 3px;
 }
 
 .home-page .kicker {
@@ -861,4 +925,107 @@
         gap: 1.25rem;
         padding: 1.85rem 0 1rem;
     }
+}
+
+/* Booking information follows the same reading order in all five languages. */
+.home-page .booking-guide {
+    width: min(1000px, calc(100% - 2rem));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.5rem 2.5rem;
+    color: #172d2b;
+}
+.booking-guide article, .booking-guide details { scroll-margin-top: 110px; }
+.booking-guide h2 {
+    color: #172d2b;
+    font: 400 clamp(1.55rem, 2.4vw, 2.15rem)/1.15 Georgia, serif;
+    margin: 0 0 .65rem;
+}
+.booking-guide p { line-height: 1.6; color: #314544; margin: 0 0 .7rem; }
+.booking-guide a { color: #214a44; text-underline-offset: .2em; }
+.booking-guide .driver-intro { display: flex; gap: 1rem; align-items: start; }
+.driver-intro img { width: clamp(78px, 9vw, 112px); height: auto; border-radius: 12px; }
+.booking-guide .airport-links { width: 100%; grid-template-columns: 1fr; }
+.booking-guide .booking-faq { grid-column: 1/-1; }
+.booking-faq details { border-top: 1px solid #b9c6c3; }
+.booking-faq summary { cursor: pointer; padding: .9rem 0; font-weight: 600; line-height: 1.45; }
+.booking-faq details p { max-width: 72ch; }
+.booking-guide :focus-visible { outline: 2px solid #356a61; outline-offset: 3px; }
+.home-page .cotizador { min-height: 0; padding-bottom: 1.25rem; }
+.cotizador .booking-next { margin: .75rem 0 1rem; color: #26413d; line-height: 1.5; }
+@media (max-width: 760px) {
+    .home-page .booking-guide { grid-template-columns: 1fr; }
+    .home-page .hero-shell { margin: 1.35rem auto 1.5rem; }
+    .home-page .hero-card { grid-template-columns: 1fr; gap: 1.1rem; }
+    .home-page .hero-card h1 { font-size: clamp(2.5rem, 8.3vw, 3.8rem); margin: .45rem 0 .6rem; }
+    .home-page .hero-kicker { font-size: .66rem; }
+    .home-page .hero-sub { font-size: .95rem; }
+    .home-page .hero-actions { display: flex; flex-wrap: wrap; gap: .45rem .85rem; margin-top: .75rem; }
+    .home-page .hero-btn { min-height: 44px; width: auto; font-size: .9rem; }
+    .fleet-portrait { grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); align-items: center; gap: .75rem; padding: .7rem; }
+    .fleet-portrait figcaption { display: block; padding: 0; margin: 0; border: none; }
+    .fleet-portrait figcaption strong { display: block; margin-bottom: .3rem; font-size: 1rem; }
+    .fleet-portrait figcaption span { display: block; font-size: .75rem; }
+    .home-page .quote-section-intro { width: 100%; max-width: 640px; margin: 1.15rem auto .4rem; }
+    .home-page .quote-section-intro p { margin: 0; font-size: .93rem; }
+    .home-page .row-form { margin-top: .5rem; }
+    .home-page .cotizador { padding: .8rem .65rem; }
+    .home-page .cotizador .header { margin-bottom: .7rem; padding: 0; }
+    .home-page .cotizador .brand-icon { display: none; }
+    .home-page .cotizador .quote-stage { margin-bottom: .55rem; }
+}
+
+.home-page .menu-nav { background: #202725; box-shadow: none; height: 70px; border-bottom: 1px solid #4a524f; }
+.home-page .nav-spacer { height: 70px; }
+.home-page .logo a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .35rem;
+    left: max(1rem, calc((100vw - 1240px) / 2), 4vw);
+    text-transform: none;
+    letter-spacing: normal;
+    padding: 0 !important;
+}
+.home-page .logo a strong { font: 600 1.95rem/.95 "Outfit", Arial, sans-serif; letter-spacing: -.075em; }
+.home-page .logo a span { font: 500 .67rem/1 "Outfit", Arial, sans-serif; letter-spacing: .15em; text-transform: uppercase; }
+.home-page .logo a:hover { background: transparent !important; }
+.home-page .hero-btn, .home-page .hero-btn:hover {
+    border-radius: 4px; color: white; background: var(--cobalt); border: 1px solid var(--cobalt);
+}
+.home-page .hero-btn:hover { background: #183772; }
+.home-page .hero-btn.hero-btn-ghost, .home-page .hero-btn.hero-btn-ghost:hover {
+    background: transparent; color: #273328; border-color: transparent;
+    text-decoration: underline; text-underline-offset: .27em; padding-inline: .35rem;
+}
+.home-page .quote-layout {
+    width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(1.4rem, 3vw, 2.7rem) 0;
+    border-block: 1px solid #b8beb6;
+}
+.home-page .quote-layout .quote-section-intro { scroll-margin-top: 85px; }
+.home-page .quote-section-intro h2, .home-page .booking-guide h2 {
+    font-family: "Outfit", Arial, sans-serif; font-weight: 500; letter-spacing: -.035em; color: var(--ink);
+}
+.home-page .quote-layout .cotizador {
+    --accent: #294b9b; --accent2: #183772; --text3: #5d665e;
+    --border: #d0d4ce; --radius: 8px; --radius-sm: 5px;
+    background: #eeeee9; border-radius: 8px;
+}
+.home-page .quote-layout .brand-icon { display: none; }
+.home-page .booking-guide { width: var(--page-width); }
+.home-page .airport-links a { background: transparent; border-radius: 3px; }
+.home-page .site-footer { background: #202725; }
+@media (min-width: 850px) {
+    .home-page .quote-layout {
+        display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+        gap: clamp(2rem,6vw,6rem); align-items: start;
+    }
+    .home-page .quote-layout .quote-section-intro, .home-page .quote-layout .row-form { width: 100%; margin: 0; }
+    .home-page .quote-layout .formulario { max-width: none; padding: 0; }
+    .home-page .quote-section-intro h2 { font-size: clamp(2.5rem,3.7vw,3.5rem); line-height: 1.05; max-width: 14ch; }
+    .home-page .quote-section-intro p { max-width: 35ch; }
+}
+@media (max-width: 1051px) {
+    .home-page .logo a { left: 50%; }
 }

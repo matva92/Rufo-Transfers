@@ -200,3 +200,10 @@
   .cotizador .prog-line{margin:10px 3px 0}
 }
 @media (max-width: 600px){.cotizador{padding:1.75rem 1rem 2.25rem}.cotizador .btn-row{flex-direction:column}.cotizador .btn-row .btn-outline,.cotizador .btn-row .btn-primary{width:100%}.cotizador .quick-locations{grid-template-columns:repeat(2,minmax(0,1fr))}.formulario{position:static;top:auto}}
+
+@media (prefers-reduced-motion: reduce) {
+  .cotizador *, .cotizador *::before, .cotizador *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -131,6 +131,7 @@ exports.handler = async (event) => {
     : (event.body || '');
   const params = new URLSearchParams(rawBody);
   const data = Object.fromEntries(params);
+  const webReference = /^RT-[A-F0-9]{16}$/.test(data.web_reference || '') ? data.web_reference : '';
   const clientIp = getClientIp(event);
 
   const honeypotValue = String(data.website_url_hp || data.company || '').trim();
@@ -241,6 +242,7 @@ exports.handler = async (event) => {
     <div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e4e1db;border-radius:12px;overflow:hidden">
       <div style="padding:18px 22px;background:#1a3a5c;color:#fff">
         <div style="font-size:16px;font-weight:700">${escapeHtml(labels.title)}</div>
+        ${webReference ? `<div>Web · Formulario: ${webReference}</div>` : ''}
         ${data.reference ? `<div style="margin-top:6px;font-size:12px;opacity:.85">${escapeHtml(labels.reference)}: ${escapeHtml(data.reference)}</div>` : ''}
       </div>
 
@@ -290,6 +292,7 @@ exports.handler = async (event) => {
 
   const text =
     `${labels.title}\n` +
+    (webReference ? `Web · Formulario: ${webReference}\n` : '') +
     (data.reference ? `${labels.reference}: ${data.reference}\n\n` : '\n') +
     `${labels.sectionTrip}\n` +
     toTextRow(labels.origin, data.origin) +
