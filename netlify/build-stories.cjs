@@ -1,5 +1,5 @@
-const fs = require("node:fs");
-const path = require("node:path");
+const fs = require("fs");
+const path = require("path");
 
 const root = path.resolve(__dirname, "..");
 const source = path.join(root, "historias/index.html");
@@ -26,7 +26,9 @@ const index = required(original, /<ul class="listado-historias">[\s\S]*?<\/ul>/)
 const tagManager = required(original, /<noscript>[\s\S]*?<\/noscript>/);
 const storyBlocks = /<span class="hist-pusher" id="([^"]+)"><\/span>[\s\S]*?<h2>([\s\S]*?)<\/h2>\s*<p>([\s\S]*?)<\/p>\s*<button/g;
 const articles = [];
-for (const [, id, title, body] of original.matchAll(storyBlocks)) {
+let story;
+while ((story = storyBlocks.exec(original)) !== null) {
+  const [, id, title, body] = story;
   const lines = body.replace(/<span id="dots\d+">[\s\S]*?<\/span>|<!--[\s\S]*?-->|<\/?span[^>]*>/g, "")
     .split(/\r?\n/).map(line => line.trim()).filter(Boolean);
   const paragraphs = [];
