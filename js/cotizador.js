@@ -1026,6 +1026,7 @@ async function fetchRate() {
 
 function renderTotal(totalARS) {
   lastTotalARS = totalARS;
+  updateEstimateWhatsAppLink(totalARS);
   const t = T[lang];
   const rateEl = document.getElementById("total-rate");
   const valEl = document.getElementById("total-value");
@@ -1215,6 +1216,7 @@ function checkReady() {
 
 function resetRouteCalculation() {
   routeData = null;
+  updateEstimateWhatsAppLink(0);
   const err = document.getElementById("route-error");
   if (err) err.style.display = "none";
   updateProgressNavigation();
@@ -1852,6 +1854,44 @@ document.addEventListener("click", (e) => {
   });
 });
 
+const ESTIMATE_WHATSAPP_COPY = {
+  es: ["Consultar este traslado por WhatsApp", "Común", "Estimado online (no final)", "¿Me confirmás disponibilidad y precio final?"],
+  en: ["Ask about this transfer on WhatsApp", "Standard", "Online estimate (not final)", "Could you confirm availability and the final price?"],
+  it: ["Chiedi su WhatsApp per questo transfer", "Standard", "Stima online (non definitiva)", "Puoi confermare disponibilità e prezzo finale?"],
+  pt: ["Consultar este traslado pelo WhatsApp", "Padrão", "Estimativa online (não definitiva)", "Pode confirmar disponibilidade e preço final?"],
+  de: ["Transfer per WhatsApp anfragen", "Standard", "Online-Schätzung (nicht endgültig)", "Können Sie Verfügbarkeit und Endpreis bestätigen?"],
+};
+
+function buildEstimateWhatsAppURL(totalARS) {
+  if (!routeData?.originRaw || !routeData?.destRaw || !PRICES[vehicle] ||
+      !Number.isFinite(totalARS) || totalARS <= 0 ||
+      (currency === "USD" && (!Number.isFinite(usdRate) || usdRate <= 0))) return "";
+  const [, standard, estimate, confirmation] = ESTIMATE_WHATSAPP_COPY[lang] || ESTIMATE_WHATSAPP_COPY.es;
+  const total = currency === "USD" ? totalARS / usdRate : totalARS;
+  const amount = new Intl.NumberFormat(LOCALE_BY_LANG[lang], {
+    style: "currency", currency, currencyDisplay: "code",
+    maximumFractionDigits: currency === "USD" ? 2 : 0,
+  }).format(total);
+  const message = [
+    T[lang].whatsappMessage,
+    `${routeData.originRaw} → ${routeData.destRaw}`,
+    vehicle === "premium" ? "Premium" : standard,
+    `${estimate}: ${amount}`,
+    confirmation,
+  ].join("\n");
+  return `https://api.whatsapp.com/send?phone=${WHATSAPP_PHONE}&text=${encodeURIComponent(message)}`;
+}
+
+function updateEstimateWhatsAppLink(totalARS) {
+  const link = document.getElementById("estimate-whatsapp-link");
+  if (!link) return;
+  const url = buildEstimateWhatsAppURL(totalARS);
+  link.textContent = (ESTIMATE_WHATSAPP_COPY[lang] || ESTIMATE_WHATSAPP_COPY.es)[0];
+  if (url) link.href = url;
+  else link.removeAttribute("href");
+  link.style.display = url ? "" : "none";
+}
+
 function buildWhatsAppURL() {
   const t = T[lang];
   const origin = document.getElementById("origin-input")?.value.trim();
@@ -1930,6 +1970,14 @@ function simplifyQuoteFlow() {
     resultNext.dataset.t = "btnRequestDetails";
   }
 
+  const contactLink = document.createElement("a");
+  contactLink.id = "estimate-whatsapp-link";
+  contactLink.className = "btn btn-outline";
+  contactLink.target = "_blank";
+  contactLink.rel = "noopener noreferrer";
+  contactLink.style.display = "none";
+  result.querySelector(".btn-row")?.after(contactLink);
+
   const map = result.querySelector("#map");
   const total = result.querySelector(".total-card");
   const disclaimer = result.querySelector(".disclaimer");
@@ -1938,7 +1986,7 @@ function simplifyQuoteFlow() {
     map.before(total, disclaimer);
     const note = result.querySelector(".booking-next");
     const actions = result.querySelector(".btn-row");
-    if (note && actions) map.before(note, actions);
+    if (note && actions) map.before(note, actions, contactLink);
   }
 
   document.querySelectorAll("#cotizador-form .field-group").forEach((group) => {
