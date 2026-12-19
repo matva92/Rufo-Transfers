@@ -1887,7 +1887,7 @@ function updateEstimateWhatsAppLink(totalARS) {
   if (!link) return;
   const url = buildEstimateWhatsAppURL(totalARS);
   link.textContent = (ESTIMATE_WHATSAPP_COPY[lang] || ESTIMATE_WHATSAPP_COPY.es)[0];
-  if (url) link.href = url;
+  if (url) link.href = window.rufoContact?.whatsappUrl(url) || url;
   else link.removeAttribute("href");
   link.style.display = url ? "" : "none";
 }
