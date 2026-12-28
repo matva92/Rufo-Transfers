@@ -719,6 +719,7 @@ const QUOTE_UX = {
     btnRequest: "Enviar solicitud",
     btnRequestDetails: "Solicitar este traslado",
     optionalDetails: "Preferencias y servicios adicionales (opcionales)",
+    scheduleOptionalHint: "Si todavía no sabés el horario o número de vuelo, dejá esos campos en blanco.",
     requestIntro: "Para solicitar el traslado, completá tus datos. Confirmaremos el precio final personalmente.",
     whatsappMessage: "Hola, quisiera cotizar un traslado.",
     whatsappOrigin: "Mi origen es",
@@ -731,6 +732,7 @@ const QUOTE_UX = {
     btnSeeEstimate: "See estimated price", btnRequest: "Send request",
     btnRequestDetails: "Request this transfer",
     optionalDetails: "Preferences and additional services (optional)",
+    scheduleOptionalHint: "If you do not know the pickup time or flight number yet, leave those fields blank.",
     requestIntro: "To request this transfer, enter your details. We will confirm the final price personally.",
     whatsappMessage: "Hello, I would like a quote for a transfer.",
     whatsappOrigin: "My pickup is", whatsappDestination: "my destination is", whatsappDate: "the date is",
@@ -741,6 +743,7 @@ const QUOTE_UX = {
     btnSeeEstimate: "Vedi prezzo stimato", btnRequest: "Invia richiesta",
     btnRequestDetails: "Richiedi questo transfer",
     optionalDetails: "Preferenze e servizi aggiuntivi (facoltativi)",
+    scheduleOptionalHint: "Se non conosci ancora l'orario di partenza o il numero del volo, lascia vuoti questi campi.",
     requestIntro: "Per richiedere il transfer, inserisci i tuoi dati. Confermeremo personalmente il prezzo finale.",
     whatsappMessage: "Salve, vorrei un preventivo per un transfer.",
     whatsappOrigin: "La partenza è", whatsappDestination: "la destinazione è", whatsappDate: "la data è",
@@ -751,6 +754,7 @@ const QUOTE_UX = {
     btnSeeEstimate: "Ver preço estimado", btnRequest: "Enviar solicitação",
     btnRequestDetails: "Solicitar este traslado",
     optionalDetails: "Preferências e serviços adicionais (opcionais)",
+    scheduleOptionalHint: "Se ainda não souber o horário de embarque ou o número do voo, deixe esses campos em branco.",
     requestIntro: "Para solicitar o traslado, informe seus dados. Confirmaremos o preço final pessoalmente.",
     whatsappMessage: "Olá, gostaria de solicitar um orçamento de traslado.",
     whatsappOrigin: "Minha origem é", whatsappDestination: "meu destino é", whatsappDate: "a data é",
@@ -761,6 +765,7 @@ const QUOTE_UX = {
     btnSeeEstimate: "Geschätzten Preis ansehen", btnRequest: "Anfrage senden",
     btnRequestDetails: "Diesen Transfer anfragen",
     optionalDetails: "Wünsche und Zusatzleistungen (optional)",
+    scheduleOptionalHint: "Wenn Sie die Abholzeit oder Flugnummer noch nicht kennen, lassen Sie diese Felder leer.",
     requestIntro: "Für eine Anfrage geben Sie bitte Ihre Daten ein. Den endgültigen Preis bestätigen wir persönlich.",
     whatsappMessage: "Hallo, ich möchte einen Transfer anfragen.",
     whatsappOrigin: "Mein Startpunkt ist", whatsappDestination: "mein Ziel ist", whatsappDate: "das Datum ist",
@@ -1808,7 +1813,14 @@ async function submitQuote(evt) {
       const detail = serverMessage || `HTTP ${res.status}`;
       throw new Error(`${fallback} (${detail})`);
     }
-    window.dataLayer?.push({ event: "transfer_request_sent", contact_id: window.rufoContact?.reference, language: lang, vehicle });
+    window.dataLayer?.push({
+      event: "transfer_request_sent",
+      contact_id: window.rufoContact?.reference,
+      language: lang,
+      vehicle,
+      pickup_time_provided: Boolean(payload.get("pickup_time")?.trim()),
+      flight_number_provided: Boolean(payload.get("flight_number")?.trim()),
+    });
     goTo("step-passenger", "step-confirm");
   } catch (err) {
     const msg = err && err.message ? err.message : T[lang].submitError;
@@ -1926,10 +1938,23 @@ function simplifyQuoteFlow() {
   const summary = document.createElement("summary");
   summary.dataset.t = "optionalDetails";
   details.appendChild(summary);
-  ["p-vuelo", "p-hora-recogida", "p-hora-destino"].forEach((id) => {
-    const group = document.getElementById(id)?.closest(".field-group");
-    if (group) details.appendChild(group);
-  });
+  // Travel timing and flight information belong with the trip date, not extras.
+  const dateGroup = document.getElementById("p-fecha")?.closest(".field-group");
+  const scheduleCard = dateGroup?.closest(".card");
+  if (scheduleCard) {
+    const hint = document.createElement("p");
+    hint.className = "field-hint";
+    hint.dataset.t = "scheduleOptionalHint";
+    dateGroup.after(hint);
+    let previous = hint;
+    ["p-hora-recogida", "p-vuelo", "p-hora-destino"].forEach((id) => {
+      const group = document.getElementById(id)?.closest(".field-group");
+      if (group) {
+        previous.after(group);
+        previous = group;
+      }
+    });
+  }
   passenger.querySelectorAll(".card .sep").forEach((separator) => separator.remove());
   const extrasCard = extras.querySelector(".card");
   if (extrasCard) details.appendChild(extrasCard);
